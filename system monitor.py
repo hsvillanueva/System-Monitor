@@ -10,7 +10,11 @@ import os
 
 class SystemMonitor:
     def __init__(self, config_file="monitor_config.json"):
-        self.config = self.load_config(config_file)
+        # Get the directory where this script is located
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        self.config_path = os.path.join(script_dir, config_file)
+        
+        self.config = self.load_config(self.config_path)
         self.setup_logging()
         self.alerts_sent = {}
         
@@ -53,8 +57,12 @@ class SystemMonitor:
     
     def setup_logging(self):
         """Setup logging configuration"""
+        # Get the directory where this script is located
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        log_file = os.path.join(script_dir, self.config["monitoring"]["log_file"])
+        
         logging.basicConfig(
-            filename=self.config["monitoring"]["log_file"],
+            filename=log_file,
             level=logging.INFO,
             format='%(asctime)s - %(levelname)s - %(message)s'
         )
@@ -138,7 +146,9 @@ class SystemMonitor:
     
     def generate_report(self, stats):
         """Generate system performance report"""
-        report_file = self.config["monitoring"]["report_file"]
+        # Get the directory where this script is located
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        report_file = os.path.join(script_dir, self.config["monitoring"]["report_file"])
         
         with open(report_file, 'w') as f:
             f.write("System Performance Report\n")
@@ -224,7 +234,7 @@ def main():
     monitor = SystemMonitor()
     
     #print initial system info
-    print("System Monitor v1.0")
+    print("System Monitor")
     print("-" * 20)
     
     #show current system status
